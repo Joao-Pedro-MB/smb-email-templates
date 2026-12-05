@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [24]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint & format check (Biome 2)
+        run: npm run lint
+
+      - name: Typecheck (TypeScript 7)
+        run: npm run typecheck
+
+      - name: Run test suite (Vitest 5 — 288 template combinations + CLI)
+        run: npm test
+
+      - name: Verify pre-rendered examples are in sync
+        run: npm run check:examples
+
+      - name: Production Vite 8 build
+        run: npm run build

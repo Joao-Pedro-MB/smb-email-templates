@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" xml:lang="{{lang}}" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="x-apple-disable-message-reformatting" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="supported-color-schemes" content="light dark" />
+  <title>{{subject}}</title>
+  {{font_import_tag}}
+  {{structured_data_tag}}
+  <!--[if mso]>
+  <noscript>
+    <xml>
+      <o:OfficeDocumentSettings>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+      </o:OfficeDocumentSettings>
+    </xml>
+  </noscript>
+  <![endif]-->
+  <style type="text/css">
+    :root { color-scheme: light dark; supported-color-schemes: light dark; }
+    body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+    body { margin: 0 !important; padding: 0 !important; width: 100% !important; background-color: {{color_background}}; }
+    @media only screen and (max-width: 620px) {
+      .sm-w-full { width: 100% !important; max-width: 100% !important; }
+      .sm-px-20 { padding-left: 20px !important; padding-right: 20px !important; }
+      .sm-stack { display: block !important; width: 100% !important; padding-bottom: 12px !important; }
+      .sm-h1 { font-size: 25px !important; line-height: 31px !important; }
+    }
+    @media (prefers-color-scheme: dark) {
+      body, .dm-bg { background-color: {{color_dark_bg}} !important; }
+      .dm-surface { background-color: {{color_dark_surface}} !important; border-color: {{color_dark_border}} !important; }
+      .dm-elevated { background-color: {{color_dark_elevated}} !important; border-color: {{color_dark_border}} !important; }
+      .dm-text { color: {{color_dark_text}} !important; }
+      .dm-muted { color: {{color_dark_muted}} !important; }
+      .dm-divider { border-color: {{color_dark_border}} !important; }
+    }
+    [data-ogsc] .dm-bg { background-color: {{color_dark_bg}} !important; }
+    [data-ogsc] .dm-surface { background-color: {{color_dark_surface}} !important; border-color: {{color_dark_border}} !important; }
+    [data-ogsc] .dm-elevated { background-color: {{color_dark_elevated}} !important; border-color: {{color_dark_border}} !important; }
+    [data-ogsc] .dm-text { color: {{color_dark_text}} !important; }
+    [data-ogsc] .dm-muted { color: {{color_dark_muted}} !important; }
+  </style>
+</head>
+<body class="dm-bg" style="margin:0; padding:0; background-color:{{color_background}}; font-family:{{font_body}}; color:{{color_text}};">
+  <!-- Hidden Inbox Preheader -->
+  <div data-preheader="true" style="display:none; font-size:1px; line-height:1px; max-height:0px; max-width:0px; opacity:0; overflow:hidden; mso-hide:all;">
+    {{preheader}}&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;
+  </div>
+
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" class="dm-bg" bgcolor="{{color_background}}" style="background-color:{{color_background}};">
+    <tr>
+      <td align="center" style="padding:32px 16px;">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" class="sm-w-full dm-surface" bgcolor="{{color_surface}}" style="max-width:600px; width:100%; background-color:{{color_surface}}; border-radius:{{border_radius}}; overflow:hidden; border:1px solid #E5E7EB;">
+          <!-- Header -->
+          <tr>
+            <td class="sm-px-20 dm-divider" style="padding:26px 40px 20px 40px; border-bottom:1px solid #ECEEF2;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+                <tr>
+                  <td valign="middle">
+                    <a href="{{brand_website_url}}" class="dm-text" style="font-family:{{font_heading}}; font-size:18px; font-weight:700; color:{{color_text}}; text-decoration:none;">
+                      {{brand_name}}
+                    </a>
+                    <p class="dm-muted" style="margin:2px 0 0 0; font-family:{{font_body}}; font-size:12px; color:{{color_muted}};">
+                      {{brand_tagline}}
+                    </p>
+                  </td>
+                  <td align="right" valign="middle">
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td bgcolor="{{color_primary}}" style="padding:6px 12px; background-color:{{color_primary}}; border-radius:999px; font-family:{{font_body}}; font-size:11px; font-weight:700; color:{{color_primary_text}}; letter-spacing:0.6px;">
+                          &#10003; {{status_badge}}
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Greeting -->
+          <tr>
+            <td class="sm-px-20" style="padding:28px 40px 20px 40px;">
+              <h1 class="sm-h1 dm-text" style="margin:0 0 12px 0; font-family:{{font_heading}}; font-size:27px; line-height:34px; font-weight:700; color:{{color_text}};">
+                {{headline}}
+              </h1>
+              <p class="dm-muted" style="margin:0; font-family:{{font_body}}; font-size:15px; line-height:24px; color:{{color_muted}};">
+                Hi {{first_name}}, {{body_intro}}
+              </p>
+            </td>
+          </tr>
+
+          <!-- 2x2 Appointment Details Card -->
+          <tr>
+            <td class="sm-px-20" style="padding:0 40px 24px 40px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" class="dm-elevated" bgcolor="{{color_background}}" style="background-color:{{color_background}}; border-radius:{{border_radius}}; border:1px solid #E5E7EB;">
+                <tr>
+                  <td style="padding:20px 24px;">
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+                      <tr>
+                        <td width="50%" valign="top" class="sm-stack" style="padding-bottom:16px; padding-right:12px;">
+                          <p style="margin:0 0 3px 0; font-family:{{font_body}}; font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:{{color_primary}};">
+                            DATE
+                          </p>
+                          <p class="dm-text" style="margin:0; font-family:{{font_heading}}; font-size:15px; font-weight:700; color:{{color_text}};">
+                            {{appt_date}}
+                          </p>
+                        </td>
+                        <td width="50%" valign="top" class="sm-stack" style="padding-bottom:16px;">
+                          <p style="margin:0 0 3px 0; font-family:{{font_body}}; font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:{{color_primary}};">
+                            TIME
+                          </p>
+                          <p class="dm-text" style="margin:0; font-family:{{font_heading}}; font-size:15px; font-weight:700; color:{{color_text}};">
+                            {{appt_time}}
+                          </p>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td width="50%" valign="top" class="sm-stack" style="padding-right:12px;">
+                          <p style="margin:0 0 3px 0; font-family:{{font_body}}; font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:{{color_primary}};">
+                            SERVICE &amp; SPECIALIST
+                          </p>
+                          <p class="dm-text" style="margin:0; font-family:{{font_body}}; font-size:14px; line-height:20px; color:{{color_text}};">
+                            {{appt_service}}
+                          </p>
+                        </td>
+                        <td width="50%" valign="top" class="sm-stack">
+                          <p style="margin:0 0 3px 0; font-family:{{font_body}}; font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:{{color_primary}};">
+                            LOCATION
+                          </p>
+                          <p class="dm-text" style="margin:0; font-family:{{font_body}}; font-size:14px; line-height:20px; color:{{color_text}};">
+                            {{appt_location}}
+                          </p>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Before You Arrive Checklist -->
+          <tr>
+            <td class="sm-px-20" style="padding:0 40px 28px 40px;">
+              <p class="dm-text" style="margin:0 0 12px 0; font-family:{{font_heading}}; font-size:15px; font-weight:700; color:{{color_text}};">
+                Before you arrive
+              </p>
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+                <tr>
+                  <td width="22" valign="top" style="padding:0 0 10px 0; font-family:{{font_body}}; font-size:14px; font-weight:700; color:{{color_primary}};">&#8226;</td>
+                  <td valign="top" class="dm-muted" style="padding:0 0 10px 0; font-family:{{font_body}}; font-size:14px; line-height:21px; color:{{color_muted}};">{{prep_1}}</td>
+                </tr>
+                <tr>
+                  <td width="22" valign="top" style="padding:0 0 10px 0; font-family:{{font_body}}; font-size:14px; font-weight:700; color:{{color_primary}};">&#8226;</td>
+                  <td valign="top" class="dm-muted" style="padding:0 0 10px 0; font-family:{{font_body}}; font-size:14px; line-height:21px; color:{{color_muted}};">{{prep_2}}</td>
+                </tr>
+                <tr>
+                  <td width="22" valign="top" style="padding:0; font-family:{{font_body}}; font-size:14px; font-weight:700; color:{{color_primary}};">&#8226;</td>
+                  <td valign="top" class="dm-muted" style="padding:0; font-family:{{font_body}}; font-size:14px; line-height:21px; color:{{color_muted}};">{{prep_3}}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Hybrid MSO VML CTA + Reschedule Link -->
+          <tr>
+            <td class="sm-px-20" align="center" style="padding:0 40px 32px 40px;">
+              <!--[if mso]>
+              <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="{{cta_url}}" style="height:46px;v-text-anchor:middle;width:270px;" arcsize="18%" stroke="f" fillcolor="{{color_primary}}">
+                <w:anchorlock/>
+                <center style="color:{{color_primary_text}};font-family:Arial,sans-serif;font-size:15px;font-weight:bold;">{{cta_label}}</center>
+              </v:roundrect>
+              <![endif]-->
+              <!--[if !mso]><!-->
+              <a href="{{cta_url}}" style="display:inline-block; min-height:44px; line-height:44px; padding:0 28px; background-color:{{color_primary}}; color:{{color_primary_text}}; font-family:{{font_body}}; font-size:15px; font-weight:700; text-decoration:none; border-radius:{{button_radius}};">
+                {{cta_label}}
+              </a>
+              <!--<![endif]-->
+              <p class="dm-muted" style="margin:14px 0 0 0; font-family:{{font_body}}; font-size:13px; color:{{color_muted}};">
+                <a href="{{reschedule_url}}" class="dm-text" style="color:{{color_primary}}; text-decoration:underline;">{{reschedule_label}}</a>
+              </p>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td class="sm-px-20 dm-elevated dm-divider" bgcolor="{{color_background}}" style="padding:22px 40px; background-color:{{color_background}}; border-top:1px solid #E5E7EB; text-align:center;">
+              <p class="dm-text" style="margin:0 0 6px 0; font-family:{{font_body}}; font-size:12px; font-weight:700; color:{{color_text}};">
+                {{brand_name}}
+              </p>
+              <p class="dm-muted" style="margin:0 0 10px 0; font-family:{{font_body}}; font-size:12px; line-height:18px; color:{{color_muted}};">
+                {{brand_address}} &middot; <a href="mailto:{{brand_reply_email}}" class="dm-text" style="color:{{color_primary}}; text-decoration:underline;">{{brand_reply_email}}</a>
+              </p>
+              <p class="dm-muted" style="margin:0; font-family:{{font_body}}; font-size:12px; color:{{color_muted}};">
+                <a href="{{preferences_url}}" class="dm-muted" style="color:{{color_muted}}; text-decoration:underline;">Reminder Settings</a>
+                &nbsp;&middot;&nbsp;
+                <a href="{{unsubscribe_url}}" class="dm-muted" style="color:{{color_muted}}; text-decoration:underline;">Unsubscribe</a>
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

@@ -1,0 +1,112 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "$description": "W3C Design Tokens brand kit for Terra & Grao Roasters",
+  "brand": {
+    "name": {
+      "$type": "string",
+      "$value": "Terra & Grao Roasters"
+    },
+    "tagline": {
+      "$type": "string",
+      "$value": "Small-batch specialty coffee roasted every Tuesday"
+    },
+    "websiteUrl": {
+      "$type": "string",
+      "$value": "https://example.com/terra-grao"
+    },
+    "replyEmail": {
+      "$type": "string",
+      "$value": "hello@terragrao.example"
+    },
+    "address": {
+      "$type": "string",
+      "$value": "214 Cedar Market St, Suite 4, Portland, OR 97205"
+    },
+    "unsubscribeUrl": {
+      "$type": "string",
+      "$value": "https://example.com/unsubscribe"
+    },
+    "preferencesUrl": {
+      "$type": "string",
+      "$value": "https://example.com/preferences"
+    }
+  },
+  "color": {
+    "light": {
+      "primary": {
+        "$type": "color",
+        "$value": "#9A3412"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "#FEF3C7"
+      },
+      "background": {
+        "$type": "color",
+        "$value": "#F5F2EB"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "#FFFFFF"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#1C1917"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "#57534E"
+      }
+    },
+    "dark": {
+      "background": {
+        "$type": "color",
+        "$value": "#0B0F17"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "#141B26"
+      },
+      "elevated": {
+        "$type": "color",
+        "$value": "#1E293B"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#F8FAFC"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "#CBD5E1"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "#2D3B4E"
+      }
+    }
+  },
+  "typography": {
+    "presetId": {
+      "$type": "string",
+      "$value": "editorial-serif"
+    },
+    "heading": {
+      "$type": "fontFamily",
+      "$value": "'Playfair Display', Georgia, 'Times New Roman', serif"
+    },
+    "body": {
+      "$type": "fontFamily",
+      "$value": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+    }
+  },
+  "radius": {
+    "card": {
+      "$type": "dimension",
+      "$value": "8px"
+    },
+    "button": {
+      "$type": "dimension",
+      "$value": "6px"
+    }
+  }
+}

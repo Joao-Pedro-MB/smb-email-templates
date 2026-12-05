@@ -1,79 +1,213 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HTML templates</title>
-    <link href="index.css" rel="stylesheet" type="text/css" />
-    <link href="plugin/codemirror-5.58.1/lib/codemirror.css" rel="stylesheet" type="text/css">
-    <link href="plugin/codemirror-5.58.1/theme/dracula.css" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMB Email Marketing Studio — Responsive HTML Templates & Brand Kit</title>
+  <meta name="description" content="Browse 8 responsive, dark-mode-ready HTML email marketing templates for small and medium businesses and customize branding, fonts, W3C design tokens, and copy live." />
+  <link rel="stylesheet" href="./src/styles/studio.css" />
 </head>
-
 <body>
-    <!-- Preview -->
-    <div class="preview-area">
-        <iframe id="preview-window"></iframe>
+  <header class="studio-header">
+    <div class="brand-lockup">
+      <div class="brand-mark" aria-hidden="true">EM</div>
+      <div>
+        <h1>SMB Email Marketing Studio</h1>
+        <p>8 dark-mode-ready HTML email templates · Brand tokens, typography &amp; live client audit</p>
+      </div>
     </div>
 
-    <!-- code and table -->
-    <div class="code-area">
-        <!-- Tabs -->
-        <div class="w3-bar w3-black">
-            <button class="w3-bar-item w3-button" onclick="switchTab('Code')">Code</button>
-            <button class="w3-bar-item w3-button" onclick="switchTab('Placeholders')">Placeholders</button>
-            <button class="w3-bar-item w3-button" onclick="switchTab('TemplateTab')">Template</button>
-        </div>
-
-        <!-- code tab -->
-        <div id="Code" class="tab">
-            <div class="w3-bar w3-black">
-                <button id="HTML-button" class="w3-bar-item w3-button" onclick="switchCodeTab('HTML')">HTML</button>
-                <button id="CSS-button" class="w3-bar-item w3-button" onclick="switchCodeTab('CSS')">CSS</button>
-                <button id="JS-button" class="w3-bar-item w3-button" onclick="switchCodeTab('JS')">JS</button>
-            </div>
-            <div id="HTML-tab" class="codeTab">
-                <textarea class="codemirror-textarea" id="editor"></textarea>
-            </div>
-
-            <div id="CSS-tab" class="codeTab" style="display: none;">
-                <textarea class="codemirror-textarea" id="editorCSS"></textarea>
-            </div>
-            <div id="JS-tab" class="codeTab" style="display: none;">
-                <textarea class="codemirror-textarea" id="editorJS"></textarea>
-            </div>
-        </div>
-
-        <!-- table tab -->
-        <div id="Placeholders" class="tab" style="display:none">
-            <div class="w3-bar">
-                <button class="w3-bar-item w3-button" onclick="generateTable()" id="buildPlaceholdersTableButton">Build placeholders table</button>
-                <button class="w3-bar-item w3-button" onclick="replaceValues(true)">Build final HTML</button>
-                <!-- <div width="24"></div> -->
-                <a id="download" download="finalHTML.html">
-                    <button class="downloadButton">Download final HTML</button>
-                </a>
-                <button class="downloadButton" onclick="copyText()">Copy to clipboard</button>
-            </div>
-            <table id="placeholders-table">
-            </table>
-        </div>
-
-        <!-- template tab -->
-        <div id="TemplateTab" class="tab" style="display: none;">
-            <input class="file" type="file" id="file-selector" />
-        </div>
+    <div class="header-actions">
+      <span id="health-pill" class="health-pill" data-status="ok">12/12 Ready · 0 KB</span>
+      <button type="button" id="btn-export-tokens" class="btn">Export Tokens</button>
+      <label class="btn" for="input-import-tokens">
+        Import Tokens
+        <input id="input-import-tokens" type="file" accept=".json,application/json" class="sr-only" />
+      </label>
+      <button type="button" id="btn-share-link" class="btn">Share Link</button>
+      <button type="button" id="btn-copy-html-top" class="btn btn-primary">Copy HTML</button>
     </div>
+  </header>
 
-    <script src="index.js" rel="javascript"></script>
-    <script src="plugin/codemirror-5.58.1/lib/codemirror.js"></script>
-    <script src="plugin/codemirror-5.58.1/mode/xml/xml.js"></script>
-    <script src="plugin/codemirror-5.58.1/mode/css/css.js"></script>
-    <script src="plugin/codemirror-5.58.1/mode/javascript/javascript.js"></script>
-    <script src="plugin/codemirror-5.58.1/addon/edit/closetag.js"></script>
-    <script src="plugin/codemirror-5.58.1/addon/edit/closebrackets.js"></script>
+  <main class="studio-workspace">
+    <!-- Left Control Pane -->
+    <aside class="control-pane" aria-label="Template and Brand Controls">
+      <div class="studio-tabs" role="tablist" aria-label="Studio sections">
+        <button type="button" class="tab-btn" role="tab" data-tab="gallery" aria-selected="true">Templates</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="brand" aria-selected="false">Brand &amp; Fonts</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="message" aria-selected="false">Message</button>
+        <button type="button" class="tab-btn" role="tab" data-tab="code" aria-selected="false">Code &amp; Audit</button>
+      </div>
 
+      <div class="tab-panels">
+        <!-- Tab 1: Inspiration Gallery -->
+        <section id="panel-gallery" class="tab-panel" data-active="true" role="tabpanel">
+          <div class="section-block">
+            <div class="row-between">
+              <h2 class="section-title">SMB Campaign Library (8)</h2>
+              <label class="btn btn-sm" for="input-upload-html">
+                Upload .html
+                <input id="input-upload-html" type="file" accept=".html,.htm,text/html" class="sr-only" />
+              </label>
+            </div>
+            <label class="toggle-row">
+              <span>Keep my custom brand when switching templates</span>
+              <input id="toggle-lock-brand" type="checkbox" />
+            </label>
+            <div id="category-filters" class="filter-bar" role="group" aria-label="Filter by campaign category"></div>
+          </div>
 
+          <div id="template-gallery" class="template-grid"></div>
+        </section>
+
+        <!-- Tab 2: Brand Identity, Colors, Radii & Typography -->
+        <section id="panel-brand" class="tab-panel" data-active="false" role="tabpanel">
+          <div class="section-block">
+            <h2 class="section-title">1-Click SMB Brand Presets</h2>
+            <div id="brand-presets-grid" class="preset-grid"></div>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-title">Brand Identity &amp; Language</h2>
+            <div class="field-group">
+              <div class="field">
+                <label for="brand-name">Business Name</label>
+                <input id="brand-name" type="text" />
+              </div>
+              <div class="field">
+                <label for="brand-tagline">Tagline</label>
+                <input id="brand-tagline" type="text" />
+              </div>
+              <div class="field">
+                <label for="brand-website">Website URL</label>
+                <input id="brand-website" type="url" />
+              </div>
+              <div class="field">
+                <label for="brand-email">Reply-To Email</label>
+                <input id="brand-email" type="email" />
+              </div>
+              <div class="field">
+                <label for="brand-address">Physical Address (CAN-SPAM / LGPD)</label>
+                <input id="brand-address" type="text" />
+              </div>
+              <div class="field">
+                <label for="email-lang">Email Document Language (EAA / Screen Readers)</label>
+                <select id="email-lang"></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div class="row-between">
+              <h2 class="section-title">Brand Color Palette</h2>
+              <div id="contrast-badges" class="contrast-badges"></div>
+            </div>
+            <div id="color-controls" class="color-grid"></div>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-title">Corner Style</h2>
+            <div id="corner-style-segmented" class="segmented" role="group" aria-label="Corner radius style"></div>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-title">Email-Safe Typography Pairings</h2>
+            <label class="toggle-row">
+              <span>Include progressive Google Fonts &lt;link&gt; (MSO-safe)</span>
+              <input id="toggle-webfonts" type="checkbox" checked />
+            </label>
+            <div id="font-presets-grid" class="font-grid"></div>
+          </div>
+        </section>
+
+        <!-- Tab 3: Message & Campaign Copy -->
+        <section id="panel-message" class="tab-panel" data-active="false" role="tabpanel">
+          <div id="template-tip-banner" class="tip-banner"></div>
+          <div class="row-between">
+            <label class="toggle-row" style="flex:1;">
+              <span>Include Gmail Promotions / Event JSON-LD</span>
+              <input id="toggle-gmail-schema" type="checkbox" checked />
+            </label>
+            <button type="button" id="btn-reset-copy" class="btn btn-sm">Reset Copy</button>
+          </div>
+          <div id="message-fields-container" class="section-block"></div>
+        </section>
+
+        <!-- Tab 4: CodeMirror 6 Source, API Exporters & 12-Point Audit -->
+        <section id="panel-code" class="tab-panel" data-active="false" role="tabpanel">
+          <div class="section-block">
+            <div class="row-between">
+              <h2 class="section-title">CodeMirror 6 &amp; 2026/2027 Exports</h2>
+              <button type="button" id="btn-copy-active-code" class="btn btn-sm">Copy View</button>
+            </div>
+            <div id="code-view-switcher" class="filter-bar">
+              <button type="button" class="chip" data-code-view="source" data-active="true">Template ({{tokens}})</button>
+              <button type="button" class="chip" data-code-view="compiled" data-active="false">Compiled HTML</button>
+              <button type="button" class="chip" data-code-view="plaintext" data-active="false">Plain-Text .txt</button>
+              <button type="button" class="chip" data-code-view="headers" data-active="false">RFC 8058 Headers</button>
+              <button type="button" class="chip" data-code-view="resend" data-active="false">Resend SDK</button>
+              <button type="button" class="chip" data-code-view="ses" data-active="false">AWS SES v2</button>
+            </div>
+            <div id="codemirror-host"></div>
+            <pre id="code-readonly-output" class="code-readonly-pre" hidden></pre>
+          </div>
+
+          <div class="section-block">
+            <div class="row-between">
+              <h2 class="section-title">12-Point Deliverability &amp; EAA Audit</h2>
+              <span id="audit-summary-label" class="section-title"></span>
+            </div>
+            <ul id="audit-checklist" class="audit-list"></ul>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Right Live Email Client Simulator -->
+    <section id="preview-pane" class="preview-pane" data-preview-theme="light" aria-label="Live Email Client Preview">
+      <div class="preview-toolbar">
+        <div class="toolbar-group">
+          <button type="button" id="btn-view-desktop" class="btn btn-sm" aria-pressed="true">Desktop 640px</button>
+          <button type="button" id="btn-view-mobile" class="btn btn-sm" aria-pressed="false">Mobile 375px</button>
+          <button type="button" id="btn-email-dark" class="btn btn-sm" aria-pressed="false">Email Dark Mode</button>
+          <button type="button" id="btn-block-images" class="btn btn-sm" aria-pressed="false">Block Images</button>
+        </div>
+
+        <div class="toolbar-group">
+          <label for="esp-format-select" class="sr-only">ESP Export Syntax</label>
+          <select id="esp-format-select" class="btn btn-sm" aria-label="ESP Export Format">
+            <option value="static">Static HTML</option>
+            <option value="handlebars">Handlebars / Resend / SendGrid</option>
+            <option value="mailchimp">Mailchimp (*|MERGE|*)</option>
+            <option value="brevo">Brevo ({{ contact.* }})</option>
+          </select>
+          <button type="button" id="btn-download-html" class="btn btn-sm">Download .html</button>
+          <button type="button" id="btn-download-txt" class="btn btn-sm">Download .txt</button>
+        </div>
+      </div>
+
+      <div class="preview-stage">
+        <div id="inbox-envelope" class="inbox-envelope" data-viewport="desktop">
+          <div id="envelope-avatar" class="envelope-avatar">TG</div>
+          <div class="envelope-meta">
+            <div id="envelope-from" class="envelope-from"></div>
+            <div class="envelope-subject">
+              <span id="envelope-subject-text"></span>
+              <span id="gmail-deal-badge" class="gmail-deal-pill" hidden>Gmail Promo Card Active</span>
+            </div>
+            <div id="envelope-preheader" class="envelope-preheader"></div>
+          </div>
+        </div>
+
+        <div id="iframe-shell" class="iframe-shell" data-viewport="desktop">
+          <iframe id="email-preview" sandbox="" title="Live Email Preview"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="studio-toast" class="toast" role="status" aria-live="polite" data-visible="false"></div>
+
+  <script type="module" src="./src/ui/app.ts"></script>
 </body>
-
 </html>

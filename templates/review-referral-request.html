@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" xml:lang="{{lang}}" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="x-apple-disable-message-reformatting" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="supported-color-schemes" content="light dark" />
+  <title>{{subject}}</title>
+  {{font_import_tag}}
+  {{structured_data_tag}}
+  <!--[if mso]>
+  <noscript>
+    <xml>
+      <o:OfficeDocumentSettings>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+      </o:OfficeDocumentSettings>
+    </xml>
+  </noscript>
+  <![endif]-->
+  <style type="text/css">
+    :root { color-scheme: light dark; supported-color-schemes: light dark; }
+    body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+    body { margin: 0 !important; padding: 0 !important; width: 100% !important; background-color: {{color_background}}; }
+    @media only screen and (max-width: 620px) {
+      .sm-w-full { width: 100% !important; max-width: 100% !important; }
+      .sm-px-20 { padding-left: 20px !important; padding-right: 20px !important; }
+      .sm-h1 { font-size: 26px !important; line-height: 32px !important; }
+    }
+    @media (prefers-color-scheme: dark) {
+      body, .dm-bg { background-color: {{color_dark_bg}} !important; }
+      .dm-surface { background-color: {{color_dark_surface}} !important; border-color: {{color_dark_border}} !important; }
+      .dm-elevated { background-color: {{color_dark_elevated}} !important; border-color: {{color_dark_border}} !important; }
+      .dm-text { color: {{color_dark_text}} !important; }
+      .dm-muted { color: {{color_dark_muted}} !important; }
+      .dm-divider { border-color: {{color_dark_border}} !important; }
+    }
+    [data-ogsc] .dm-bg { background-color: {{color_dark_bg}} !important; }
+    [data-ogsc] .dm-surface { background-color: {{color_dark_surface}} !important; border-color: {{color_dark_border}} !important; }
+    [data-ogsc] .dm-elevated { background-color: {{color_dark_elevated}} !important; border-color: {{color_dark_border}} !important; }
+    [data-ogsc] .dm-text { color: {{color_dark_text}} !important; }
+    [data-ogsc] .dm-muted { color: {{color_dark_muted}} !important; }
+  </style>
+</head>
+<body class="dm-bg" style="margin:0; padding:0; background-color:{{color_background}}; font-family:{{font_body}}; color:{{color_text}};">
+  <!-- Hidden Inbox Preheader -->
+  <div data-preheader="true" style="display:none; font-size:1px; line-height:1px; max-height:0px; max-width:0px; opacity:0; overflow:hidden; mso-hide:all;">
+    {{preheader}}&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;
+  </div>
+
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" class="dm-bg" bgcolor="{{color_background}}" style="background-color:{{color_background}};">
+    <tr>
+      <td align="center" style="padding:32px 16px;">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" class="sm-w-full dm-surface" bgcolor="{{color_surface}}" style="max-width:600px; width:100%; background-color:{{color_surface}}; border-radius:{{border_radius}}; overflow:hidden; border:1px solid #E5E7EB;">
+          <!-- Header -->
+          <tr>
+            <td class="sm-px-20 dm-divider" style="padding:26px 40px 20px 40px; border-bottom:1px solid #ECEEF2;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+                <tr>
+                  <td width="44" valign="middle" style="padding-right:12px;">
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="38" height="38" bgcolor="{{color_primary}}" style="width:38px; height:38px; background-color:{{color_primary}}; border-radius:{{button_radius}};">
+                      <tr>
+                        <td align="center" valign="middle" style="font-family:{{font_heading}}; font-size:14px; font-weight:700; color:{{color_primary_text}};">
+                          {{brand_monogram}}
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                  <td valign="middle">
+                    <a href="{{brand_website_url}}" class="dm-text" style="font-family:{{font_heading}}; font-size:18px; font-weight:700; color:{{color_text}}; text-decoration:none; display:block;">
+                      {{brand_name}}
+                    </a>
+                    <span class="dm-muted" style="font-family:{{font_body}}; font-size:12px; color:{{color_muted}};">
+                      {{brand_tagline}}
+                    </span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Thank You Intro -->
+          <tr>
+            <td class="sm-px-20" style="padding:30px 40px 20px 40px;">
+              <p style="margin:0 0 8px 0; font-family:{{font_body}}; font-size:11px; font-weight:700; letter-spacing:1.3px; text-transform:uppercase; color:{{color_primary}};">
+                {{eyebrow}}
+              </p>
+              <h1 class="sm-h1 dm-text" style="margin:0 0 14px 0; font-family:{{font_heading}}; font-size:28px; line-height:35px; font-weight:700; color:{{color_text}};">
+                {{headline}}
+              </h1>
+              <p class="dm-text" style="margin:0 0 10px 0; font-family:{{font_body}}; font-size:15px; color:{{color_text}};">
+                Hi {{first_name}},
+              </p>
+              <p class="dm-muted" style="margin:0; font-family:{{font_body}}; font-size:15px; line-height:24px; color:{{color_muted}};">
+                {{body_intro}}
+              </p>
+            </td>
+          </tr>
+
+          <!-- Interactive 5-Star Rating Bar -->
+          <tr>
+            <td class="sm-px-20" align="center" style="padding:8px 40px 28px 40px;">
+              <p class="dm-muted" style="margin:0 0 14px 0; font-family:{{font_body}}; font-size:14px; color:{{color_muted}};">
+                {{rating_prompt}}
+              </p>
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto 20px auto;">
+                <tr>
+                  <td style="padding:0 4px;"><a href="{{cta_url}}" aria-label="Rate 1 star" style="display:inline-block; width:44px; height:44px; line-height:44px; text-align:center; background-color:{{color_secondary}}; color:{{color_primary}}; font-size:22px; text-decoration:none; border-radius:{{button_radius}};">&#9733;</a></td>
+                  <td style="padding:0 4px;"><a href="{{cta_url}}" aria-label="Rate 2 stars" style="display:inline-block; width:44px; height:44px; line-height:44px; text-align:center; background-color:{{color_secondary}}; color:{{color_primary}}; font-size:22px; text-decoration:none; border-radius:{{button_radius}};">&#9733;</a></td>
+                  <td style="padding:0 4px;"><a href="{{cta_url}}" aria-label="Rate 3 stars" style="display:inline-block; width:44px; height:44px; line-height:44px; text-align:center; background-color:{{color_secondary}}; color:{{color_primary}}; font-size:22px; text-decoration:none; border-radius:{{button_radius}};">&#9733;</a></td>
+                  <td style="padding:0 4px;"><a href="{{cta_url}}" aria-label="Rate 4 stars" style="display:inline-block; width:44px; height:44px; line-height:44px; text-align:center; background-color:{{color_secondary}}; color:{{color_primary}}; font-size:22px; text-decoration:none; border-radius:{{button_radius}};">&#9733;</a></td>
+                  <td style="padding:0 4px;"><a href="{{cta_url}}" aria-label="Rate 5 stars" style="display:inline-block; width:44px; height:44px; line-height:44px; text-align:center; background-color:{{color_primary}}; color:{{color_primary_text}}; font-size:22px; text-decoration:none; border-radius:{{button_radius}};">&#9733;</a></td>
+                </tr>
+              </table>
+
+              <!-- Hybrid MSO VML CTA -->
+              <!--[if mso]>
+              <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="{{cta_url}}" style="height:46px;v-text-anchor:middle;width:240px;" arcsize="18%" stroke="f" fillcolor="{{color_primary}}">
+                <w:anchorlock/>
+                <center style="color:{{color_primary_text}};font-family:Arial,sans-serif;font-size:15px;font-weight:bold;">{{cta_label}}</center>
+              </v:roundrect>
+              <![endif]-->
+              <!--[if !mso]><!-->
+              <a href="{{cta_url}}" style="display:inline-block; min-height:44px; line-height:44px; padding:0 28px; background-color:{{color_primary}}; color:{{color_primary_text}}; font-family:{{font_body}}; font-size:15px; font-weight:700; text-decoration:none; border-radius:{{button_radius}};">
+                {{cta_label}}
+              </a>
+              <!--<![endif]-->
+            </td>
+          </tr>
+
+          <!-- Referral Reward Card -->
+          <tr>
+            <td class="sm-px-20" style="padding:0 40px 28px 40px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" class="dm-elevated" bgcolor="{{color_secondary}}" style="background-color:{{color_secondary}}; border-radius:{{border_radius}}; border:1px solid {{color_primary}};">
+                <tr>
+                  <td style="padding:22px 24px;">
+                    <p style="margin:0 0 6px 0; font-family:{{font_body}}; font-size:11px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:{{color_primary}};">
+                      {{referral_badge}}
+                    </p>
+                    <p class="dm-text" style="margin:0 0 8px 0; font-family:{{font_heading}}; font-size:22px; font-weight:700; color:{{color_text}};">
+                      {{referral_headline}}
+                    </p>
+                    <p class="dm-muted" style="margin:0 0 14px 0; font-family:{{font_body}}; font-size:14px; line-height:21px; color:{{color_muted}};">
+                      {{referral_desc}}
+                    </p>
+                    <p class="dm-text" style="margin:0; font-family:{{font_body}}; font-size:14px; color:{{color_text}};">
+                      Your code: <strong style="letter-spacing:1.4px; color:{{color_primary}};">{{referral_code}}</strong> &nbsp;&middot;&nbsp;
+                      <a href="{{referral_url}}" class="dm-text" style="color:{{color_primary}}; font-weight:700; text-decoration:underline;">Share referral link &rarr;</a>
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Personal Sign-off -->
+          <tr>
+            <td class="sm-px-20" style="padding:0 40px 30px 40px;">
+              <p class="dm-text" style="margin:0 0 2px 0; font-family:{{font_heading}}; font-size:15px; font-weight:700; color:{{color_text}};">
+                {{signoff_name}}
+              </p>
+              <p class="dm-muted" style="margin:0; font-family:{{font_body}}; font-size:13px; color:{{color_muted}};">
+                {{signoff_role}}
+              </p>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td class="sm-px-20 dm-elevated dm-divider" bgcolor="{{color_background}}" style="padding:22px 40px; background-color:{{color_background}}; border-top:1px solid #E5E7EB; text-align:center;">
+              <p class="dm-text" style="margin:0 0 6px 0; font-family:{{font_body}}; font-size:12px; font-weight:700; color:{{color_text}};">
+                {{brand_name}}
+              </p>
+              <p class="dm-muted" style="margin:0 0 10px 0; font-family:{{font_body}}; font-size:12px; line-height:18px; color:{{color_muted}};">
+                {{brand_address}} &middot; <a href="mailto:{{brand_reply_email}}" class="dm-text" style="color:{{color_primary}}; text-decoration:underline;">{{brand_reply_email}}</a>
+              </p>
+              <p class="dm-muted" style="margin:0; font-family:{{font_body}}; font-size:12px; color:{{color_muted}};">
+                <a href="{{preferences_url}}" class="dm-muted" style="color:{{color_muted}}; text-decoration:underline;">Manage Preferences</a>
+                &nbsp;&middot;&nbsp;
+                <a href="{{unsubscribe_url}}" class="dm-muted" style="color:{{color_muted}}; text-decoration:underline;">Unsubscribe</a>
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
