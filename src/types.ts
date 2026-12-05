@@ -41,10 +41,16 @@ export interface BrandPalette {
   color_dark_text: string;
   color_dark_muted: string;
   color_dark_border: string;
+  color_dark_accent?: string;
+  color_dark_cta_bg?: string;
+  color_dark_cta_text?: string;
 }
 
 export interface ResolvedBrandPalette extends BrandPalette {
   color_primary_text: string;
+  color_dark_accent: string;
+  color_dark_cta_bg: string;
+  color_dark_cta_text: string;
 }
 
 export interface BrandPreset {
@@ -97,7 +103,6 @@ export interface CompileOptions {
   espFormat?: EspFormat;
   includeWebFonts?: boolean;
   includeGmailAnnotations?: boolean;
-  forceDarkModePreview?: boolean;
   lang?: EmailLanguage;
   espDynamicKeys?: string[];
   templateMeta?: Pick<TemplateCatalogItem, 'slug' | 'gmailAnnotationType'>;
@@ -129,6 +134,7 @@ export interface EmailAuditReport {
   ctaContrast: number;
   bodyContrast: number;
   darkBodyContrast: number;
+  darkAccentContrast: number;
   checks: AuditCheck[];
 }
 

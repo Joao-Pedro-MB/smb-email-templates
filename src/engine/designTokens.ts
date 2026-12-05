@@ -1,5 +1,6 @@
 import { DEFAULT_DARK_PALETTE, FONT_PRESETS } from '../data/presets.ts';
 import type { BrandIdentity, BrandPalette, FontPreset, W3cDesignTokensFile } from '../types.ts';
+import { pickDarkAccentColor } from './templateEngine.ts';
 
 export const W3C_DTCG_SCHEMA_URL = 'https://tr.designtokens.org/format/';
 
@@ -41,6 +42,12 @@ export function exportW3cDesignTokens(params: {
         text: { $type: 'color', $value: palette.color_dark_text },
         muted: { $type: 'color', $value: palette.color_dark_muted },
         border: { $type: 'color', $value: palette.color_dark_border },
+        accent: {
+          $type: 'color',
+          $value:
+            palette.color_dark_accent ??
+            pickDarkAccentColor(palette.color_primary, palette.color_dark_elevated),
+        },
       },
     },
     typography: {
@@ -111,6 +118,9 @@ export function importW3cDesignTokens(jsonString: string): ImportedBrandKit {
     color_dark_text: readTokenValue(darkSection.text) ?? DEFAULT_DARK_PALETTE.color_dark_text,
     color_dark_muted: readTokenValue(darkSection.muted) ?? DEFAULT_DARK_PALETTE.color_dark_muted,
     color_dark_border: readTokenValue(darkSection.border) ?? DEFAULT_DARK_PALETTE.color_dark_border,
+    ...(readTokenValue(darkSection.accent)
+      ? { color_dark_accent: readTokenValue(darkSection.accent) }
+      : {}),
   };
 
   const primary = readTokenValue(lightSection.primary);

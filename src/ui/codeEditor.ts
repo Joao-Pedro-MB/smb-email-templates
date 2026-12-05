@@ -8,18 +8,43 @@ export interface HtmlCodeEditorHandle {
   setValue: (nextValue: string) => void;
   getValue: () => string;
   setReadOnly: (readOnly: boolean) => void;
+  setDarkTheme: (isDark: boolean) => void;
   destroy: () => void;
 }
 
+const lightEditorTheme = EditorView.theme(
+  {
+    '&': {
+      backgroundColor: '#FFFFFF',
+      color: '#0F172A',
+      border: '1px solid #CBD5E1',
+    },
+    '.cm-gutters': {
+      backgroundColor: '#F8FAFC',
+      color: '#64748B',
+      borderRight: '1px solid #E2E8F0',
+    },
+    '.cm-activeLine': {
+      backgroundColor: '#F1F5F9',
+    },
+    '.cm-activeLineGutter': {
+      backgroundColor: '#E2E8F0',
+    },
+  },
+  { dark: false }
+);
+
 /**
- * Modern CodeMirror 6 HTML editor adapter replacing the legacy vendored 2020 CodeMirror 5 bundle.
+ * Modern CodeMirror 6 HTML editor adapter with dynamic Light/Dark Studio theme syncing.
  */
 export function createHtmlCodeEditor(
   parent: HTMLElement,
   initialValue: string,
-  onUserChange: (value: string) => void
+  onUserChange: (value: string) => void,
+  initialDark = false
 ): HtmlCodeEditorHandle {
   const readOnlyCompartment = new Compartment();
+  const themeCompartment = new Compartment();
   let isSyncingProgrammatically = false;
 
   const updateListener = EditorView.updateListener.of((update) => {
@@ -28,7 +53,7 @@ export function createHtmlCodeEditor(
     }
   });
 
-  const editorTheme = EditorView.theme({
+  const baseLayoutTheme = EditorView.theme({
     '&': {
       height: '380px',
       fontSize: '12.5px',
@@ -47,8 +72,8 @@ export function createHtmlCodeEditor(
       extensions: [
         basicSetup,
         html(),
-        oneDark,
-        editorTheme,
+        baseLayoutTheme,
+        themeCompartment.of(initialDark ? oneDark : lightEditorTheme),
         readOnlyCompartment.of(EditorState.readOnly.of(false)),
         updateListener,
       ],
@@ -71,6 +96,11 @@ export function createHtmlCodeEditor(
     setReadOnly(readOnly: boolean) {
       view.dispatch({
         effects: readOnlyCompartment.reconfigure(EditorState.readOnly.of(readOnly)),
+      });
+    },
+    setDarkTheme(isDark: boolean) {
+      view.dispatch({
+        effects: themeCompartment.reconfigure(isDark ? oneDark : lightEditorTheme),
       });
     },
     destroy() {

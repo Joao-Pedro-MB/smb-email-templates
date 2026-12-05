@@ -61,27 +61,31 @@
     "dark": {
       "background": {
         "$type": "color",
-        "$value": "#0B0F17"
+        "$value": "#14110F"
       },
       "surface": {
         "$type": "color",
-        "$value": "#141B26"
+        "$value": "#1F1A17"
       },
       "elevated": {
         "$type": "color",
-        "$value": "#1E293B"
+        "$value": "#2B241F"
       },
       "text": {
         "$type": "color",
-        "$value": "#F8FAFC"
+        "$value": "#FAF5F0"
       },
       "muted": {
         "$type": "color",
-        "$value": "#CBD5E1"
+        "$value": "#D6CBC2"
       },
       "border": {
         "$type": "color",
-        "$value": "#2D3B4E"
+        "$value": "#3D332C"
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "#FDBA74"
       }
     }
   },

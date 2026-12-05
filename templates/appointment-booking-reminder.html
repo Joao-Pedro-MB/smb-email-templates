@@ -37,12 +37,17 @@
       .dm-text { color: {{color_dark_text}} !important; }
       .dm-muted { color: {{color_dark_muted}} !important; }
       .dm-divider { border-color: {{color_dark_border}} !important; }
+      .dm-accent { color: {{color_dark_accent}} !important; }
+      .dm-border-accent { border-color: {{color_dark_accent}} !important; }
+      .dm-cta { background-color: {{color_dark_cta_bg}} !important; color: {{color_dark_cta_text}} !important; }
     }
     [data-ogsc] .dm-bg { background-color: {{color_dark_bg}} !important; }
     [data-ogsc] .dm-surface { background-color: {{color_dark_surface}} !important; border-color: {{color_dark_border}} !important; }
     [data-ogsc] .dm-elevated { background-color: {{color_dark_elevated}} !important; border-color: {{color_dark_border}} !important; }
     [data-ogsc] .dm-text { color: {{color_dark_text}} !important; }
     [data-ogsc] .dm-muted { color: {{color_dark_muted}} !important; }
+    [data-ogsc] .dm-accent { color: {{color_dark_accent}} !important; }
+    [data-ogsc] .dm-cta { background-color: {{color_dark_cta_bg}} !important; color: {{color_dark_cta_text}} !important; }
   </style>
 </head>
 <body class="dm-bg" style="margin:0; padding:0; background-color:{{color_background}}; font-family:{{font_body}}; color:{{color_text}};">
@@ -103,7 +108,7 @@
                     <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
                       <tr>
                         <td width="50%" valign="top" class="sm-stack" style="padding-bottom:16px; padding-right:12px;">
-                          <p style="margin:0 0 3px 0; font-family:{{font_body}}; font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:{{color_primary}};">
+                          <p class="dm-accent" style="margin:0 0 3px 0; font-family:{{font_body}}; font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:{{color_primary}};">
                             DATE
                           </p>
                           <p class="dm-text" style="margin:0; font-family:{{font_heading}}; font-size:15px; font-weight:700; color:{{color_text}};">
@@ -111,7 +116,7 @@
                           </p>
                         </td>
                         <td width="50%" valign="top" class="sm-stack" style="padding-bottom:16px;">
-                          <p style="margin:0 0 3px 0; font-family:{{font_body}}; font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:{{color_primary}};">
+                          <p class="dm-accent" style="margin:0 0 3px 0; font-family:{{font_body}}; font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:{{color_primary}};">
                             TIME
                           </p>
                           <p class="dm-text" style="margin:0; font-family:{{font_heading}}; font-size:15px; font-weight:700; color:{{color_text}};">
@@ -121,7 +126,7 @@
                       </tr>
                       <tr>
                         <td width="50%" valign="top" class="sm-stack" style="padding-right:12px;">
-                          <p style="margin:0 0 3px 0; font-family:{{font_body}}; font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:{{color_primary}};">
+                          <p class="dm-accent" style="margin:0 0 3px 0; font-family:{{font_body}}; font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:{{color_primary}};">
                             SERVICE &amp; SPECIALIST
                           </p>
                           <p class="dm-text" style="margin:0; font-family:{{font_body}}; font-size:14px; line-height:20px; color:{{color_text}};">
@@ -129,7 +134,7 @@
                           </p>
                         </td>
                         <td width="50%" valign="top" class="sm-stack">
-                          <p style="margin:0 0 3px 0; font-family:{{font_body}}; font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:{{color_primary}};">
+                          <p class="dm-accent" style="margin:0 0 3px 0; font-family:{{font_body}}; font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:{{color_primary}};">
                             LOCATION
                           </p>
                           <p class="dm-text" style="margin:0; font-family:{{font_body}}; font-size:14px; line-height:20px; color:{{color_text}};">
@@ -152,15 +157,15 @@
               </p>
               <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
                 <tr>
-                  <td width="22" valign="top" style="padding:0 0 10px 0; font-family:{{font_body}}; font-size:14px; font-weight:700; color:{{color_primary}};">&#8226;</td>
+                  <td width="22" valign="top" class="dm-accent" style="padding:0 0 10px 0; font-family:{{font_body}}; font-size:14px; font-weight:700; color:{{color_primary}};">&#8226;</td>
                   <td valign="top" class="dm-muted" style="padding:0 0 10px 0; font-family:{{font_body}}; font-size:14px; line-height:21px; color:{{color_muted}};">{{prep_1}}</td>
                 </tr>
                 <tr>
-                  <td width="22" valign="top" style="padding:0 0 10px 0; font-family:{{font_body}}; font-size:14px; font-weight:700; color:{{color_primary}};">&#8226;</td>
+                  <td width="22" valign="top" class="dm-accent" style="padding:0 0 10px 0; font-family:{{font_body}}; font-size:14px; font-weight:700; color:{{color_primary}};">&#8226;</td>
                   <td valign="top" class="dm-muted" style="padding:0 0 10px 0; font-family:{{font_body}}; font-size:14px; line-height:21px; color:{{color_muted}};">{{prep_2}}</td>
                 </tr>
                 <tr>
-                  <td width="22" valign="top" style="padding:0; font-family:{{font_body}}; font-size:14px; font-weight:700; color:{{color_primary}};">&#8226;</td>
+                  <td width="22" valign="top" class="dm-accent" style="padding:0; font-family:{{font_body}}; font-size:14px; font-weight:700; color:{{color_primary}};">&#8226;</td>
                   <td valign="top" class="dm-muted" style="padding:0; font-family:{{font_body}}; font-size:14px; line-height:21px; color:{{color_muted}};">{{prep_3}}</td>
                 </tr>
               </table>
@@ -177,12 +182,12 @@
               </v:roundrect>
               <![endif]-->
               <!--[if !mso]><!-->
-              <a href="{{cta_url}}" style="display:inline-block; min-height:44px; line-height:44px; padding:0 28px; background-color:{{color_primary}}; color:{{color_primary_text}}; font-family:{{font_body}}; font-size:15px; font-weight:700; text-decoration:none; border-radius:{{button_radius}};">
+              <a href="{{cta_url}}" class="dm-cta" style="display:inline-block; min-height:44px; line-height:44px; padding:0 28px; background-color:{{color_primary}}; color:{{color_primary_text}}; font-family:{{font_body}}; font-size:15px; font-weight:700; text-decoration:none; border-radius:{{button_radius}};">
                 {{cta_label}}
               </a>
               <!--<![endif]-->
               <p class="dm-muted" style="margin:14px 0 0 0; font-family:{{font_body}}; font-size:13px; color:{{color_muted}};">
-                <a href="{{reschedule_url}}" class="dm-text" style="color:{{color_primary}}; text-decoration:underline;">{{reschedule_label}}</a>
+                <a href="{{reschedule_url}}" class="dm-accent" style="color:{{color_primary}}; text-decoration:underline;">{{reschedule_label}}</a>
               </p>
             </td>
           </tr>
@@ -194,7 +199,7 @@
                 {{brand_name}}
               </p>
               <p class="dm-muted" style="margin:0 0 10px 0; font-family:{{font_body}}; font-size:12px; line-height:18px; color:{{color_muted}};">
-                {{brand_address}} &middot; <a href="mailto:{{brand_reply_email}}" class="dm-text" style="color:{{color_primary}}; text-decoration:underline;">{{brand_reply_email}}</a>
+                {{brand_address}} &middot; <a href="mailto:{{brand_reply_email}}" class="dm-accent" style="color:{{color_primary}}; text-decoration:underline;">{{brand_reply_email}}</a>
               </p>
               <p class="dm-muted" style="margin:0; font-family:{{font_body}}; font-size:12px; color:{{color_muted}};">
                 <a href="{{preferences_url}}" class="dm-muted" style="color:{{color_muted}}; text-decoration:underline;">Reminder Settings</a>

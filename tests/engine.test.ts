@@ -15,18 +15,30 @@ import {
   computeBrandMonogram,
   contrastRatio,
   extractTokens,
+  pickDarkAccentColor,
+  pickDarkCtaColors,
   pickReadableTextColor,
+  renderEmailPreviewHtml,
   simulateBlockedImages,
   toPlainText,
   upgradeLegacyPlaceholders,
 } from '../src/engine/templateEngine.ts';
 
 describe('templateEngine core', () => {
-  it('computes WCAG 2.2 contrast ratios and picks readable CTA foreground colors', () => {
+  it('computes WCAG 2.2 contrast ratios, dark-mode accent lifts, and inverted near-black CTAs', () => {
     expect(contrastRatio('#FFFFFF', '#000000')).toBe(21);
     expect(contrastRatio('#1D4ED8', '#FFFFFF')).toBeGreaterThanOrEqual(4.5);
     expect(pickReadableTextColor('#1D4ED8')).toBe('#FFFFFF');
     expect(pickReadableTextColor('#FACC15')).toBe('#111827');
+
+    const liftedObsidian = pickDarkAccentColor('#18181B', '#1C1C21');
+    expect(contrastRatio(liftedObsidian, '#1C1C21')).toBeGreaterThanOrEqual(4.8);
+
+    const invertedCta = pickDarkCtaColors('#18181B', '#FFFFFF', '#121215');
+    expect(invertedCta).toEqual({ bg: '#F8FAFC', text: '#111827' });
+
+    const keptBrandCta = pickDarkCtaColors('#1D4ED8', '#FFFFFF', '#131B2E');
+    expect(keptBrandCta).toEqual({ bg: '#1D4ED8', text: '#FFFFFF' });
   });
 
   it('extracts {{tokens}} cleanly while ignoring single-brace CSS rules', () => {
@@ -124,14 +136,27 @@ describe('templateEngine core', () => {
     expect(codeCheck?.passed).toBe(false);
   });
 
-  it('injects forced dark mode preview CSS, simulates blocked images, and renders clean plain text', () => {
+  it('renders deterministic Light & Dark email previews without polluting exported HTML', () => {
     const html =
-      '<!DOCTYPE html><html><head><title>T</title></head><body><h1>Hello</h1><img src="https://example.com/a.png" alt="Hero" /><a href="https://example.com/shop">Shop Now</a></body></html>';
-    const dark = applyForcedDarkModePreview(html, {
+      '<!DOCTYPE html><html><head><meta name="color-scheme" content="light dark" /><title>T</title><style>@media (prefers-color-scheme: dark) { body { background: #000 !important; } }</style></head><body><h1>Hello</h1><img src="https://example.com/a.png" alt="Hero" /><a href="https://example.com/shop">Shop Now</a></body></html>';
+    const resolvedPalette = {
       ...getBrandPreset('modern-saas').palette,
       color_primary_text: '#FFFFFF',
-    });
-    expect(dark).toContain('data-studio-dark-preview="true"');
+      color_dark_accent: '#93C5FD',
+      color_dark_cta_bg: '#1D4ED8',
+      color_dark_cta_text: '#FFFFFF',
+    };
+
+    const lightPreview = renderEmailPreviewHtml(html, resolvedPalette, 'light');
+    expect(lightPreview).toContain('data-studio-preview="light"');
+    expect(lightPreview).toContain('prefers-color-scheme: __studio_disabled__');
+    expect(lightPreview).toContain('content="light"');
+    expect(html).toContain('@media (prefers-color-scheme: dark)');
+
+    const darkPreview = applyForcedDarkModePreview(html, resolvedPalette);
+    expect(darkPreview).toContain('data-studio-preview="dark"');
+    expect(darkPreview).toContain('.dm-accent { color: #93C5FD !important; }');
+    expect(darkPreview).toContain('.dm-cta { background-color: #1D4ED8 !important;');
 
     const blocked = simulateBlockedImages(html);
     expect(blocked).toContain('src="" data-blocked-src="https://example.com/a.png"');

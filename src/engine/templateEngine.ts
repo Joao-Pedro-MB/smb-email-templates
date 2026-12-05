@@ -34,6 +34,9 @@ const STYLE_KEYS = new Set([
   'color_dark_text',
   'color_dark_muted',
   'color_dark_border',
+  'color_dark_accent',
+  'color_dark_cta_bg',
+  'color_dark_cta_text',
 ]);
 
 const RAW_HEAD_KEYS = new Set([
@@ -110,6 +113,52 @@ export function pickReadableTextColor(bgHex: string): string {
   if (whiteRatio >= 4.5) return '#FFFFFF';
   const darkRatio = contrastRatio(bgHex, '#111827');
   return darkRatio >= whiteRatio ? '#111827' : '#FFFFFF';
+}
+
+function mixHexWithWhite(hex: string, ratio: number): string {
+  const normalized = expandHex(hex) ?? '#1D4ED8';
+  const r = Math.round(Number.parseInt(normalized.slice(1, 3), 16) * (1 - ratio) + 255 * ratio);
+  const g = Math.round(Number.parseInt(normalized.slice(3, 5), 16) * (1 - ratio) + 255 * ratio);
+  const b = Math.round(Number.parseInt(normalized.slice(5, 7), 16) * (1 - ratio) + 255 * ratio);
+  const toHex = (n: number) => n.toString(16).padStart(2, '0').toUpperCase();
+  return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+}
+
+/**
+ * Derive a WCAG 2.2 AA (>= 4.8:1) dark-mode accent text color from any brand primary color.
+ */
+export function pickDarkAccentColor(primaryHex: string, darkElevatedHex: string): string {
+  const normalizedPrimary = expandHex(primaryHex) ?? '#1D4ED8';
+  const normalizedBg = expandHex(darkElevatedHex) ?? DEFAULT_DARK_PALETTE.color_dark_elevated;
+  if (contrastRatio(normalizedPrimary, normalizedBg) >= 4.8) {
+    return normalizedPrimary;
+  }
+  for (let step = 2; step <= 100; step += 2) {
+    const candidate = mixHexWithWhite(normalizedPrimary, step / 100);
+    if (contrastRatio(candidate, normalizedBg) >= 4.8) {
+      return candidate;
+    }
+  }
+  return '#F8FAFC';
+}
+
+/**
+ * Derive dark-mode CTA colors so near-black brand buttons invert cleanly against dark cards.
+ */
+export function pickDarkCtaColors(
+  primaryHex: string,
+  primaryTextHex: string,
+  darkSurfaceHex: string
+): { bg: string; text: string } {
+  const normalizedPrimary = expandHex(primaryHex) ?? '#1D4ED8';
+  const normalizedText = expandHex(primaryTextHex) ?? pickReadableTextColor(normalizedPrimary);
+  const normalizedDarkSurface =
+    expandHex(darkSurfaceHex) ?? DEFAULT_DARK_PALETTE.color_dark_surface;
+
+  if (contrastRatio(normalizedPrimary, normalizedDarkSurface) >= 2.2) {
+    return { bg: normalizedPrimary, text: normalizedText };
+  }
+  return { bg: '#F8FAFC', text: '#111827' };
 }
 
 /**
@@ -307,25 +356,64 @@ export function buildGmailStructuredDataTag(params: {
 }
 
 /**
- * Preview helper: forces the template's dark-mode surface/text rules inside the Studio preview iframe.
+ * Render a deterministic Studio iframe preview copy for Light OR Dark email client mode,
+ * completely isolated from the visitor's OS prefers-color-scheme and without mutating exported HTML.
  */
-export function applyForcedDarkModePreview(
+export function renderEmailPreviewHtml(
   compiledHtml: string,
-  palette: ResolvedBrandPalette
+  palette: ResolvedBrandPalette,
+  mode: 'light' | 'dark'
 ): string {
-  const overrideStyle = `<style data-studio-dark-preview="true">
-    html, body, .dm-bg { background-color: ${palette.color_dark_bg} !important; color-scheme: dark !important; }
+  const baseTag = '<base target="_blank" rel="noopener noreferrer" />';
+
+  if (mode === 'light') {
+    let preview = String(compiledHtml ?? '')
+      .replace(
+        /@media\s*\(\s*prefers-color-scheme\s*:\s*dark\s*\)/gi,
+        '@media (prefers-color-scheme: __studio_disabled__)'
+      )
+      .replace(
+        /(<meta[^>]*name=["'](?:supported-)?color-scheme["'][^>]*content=["'])light dark(["'])/gi,
+        '$1light$2'
+      );
+
+    const lightOverride = `${baseTag}\n<style data-studio-preview="light">:root, html, body { color-scheme: light !important; }</style>`;
+    if (/<\/head>/i.test(preview)) {
+      preview = preview.replace(/<\/head>/i, `${lightOverride}\n</head>`);
+    } else {
+      preview = `${lightOverride}\n${preview}`;
+    }
+    return preview;
+  }
+
+  const darkOverride = `${baseTag}\n<style data-studio-preview="dark">
+    :root, html, body { color-scheme: dark !important; }
+    html, body, .dm-bg { background-color: ${palette.color_dark_bg} !important; }
     .dm-surface { background-color: ${palette.color_dark_surface} !important; border-color: ${palette.color_dark_border} !important; }
     .dm-elevated { background-color: ${palette.color_dark_elevated} !important; border-color: ${palette.color_dark_border} !important; }
     .dm-text { color: ${palette.color_dark_text} !important; }
     .dm-muted { color: ${palette.color_dark_muted} !important; }
     .dm-divider { border-color: ${palette.color_dark_border} !important; }
+    .dm-accent { color: ${palette.color_dark_accent} !important; }
+    .dm-border-accent { border-color: ${palette.color_dark_accent} !important; }
+    .dm-cta { background-color: ${palette.color_dark_cta_bg} !important; color: ${palette.color_dark_cta_text} !important; }
   </style>`;
 
-  if (/<\/head>/i.test(compiledHtml)) {
-    return compiledHtml.replace(/<\/head>/i, `${overrideStyle}\n</head>`);
+  const source = String(compiledHtml ?? '');
+  if (/<\/head>/i.test(source)) {
+    return source.replace(/<\/head>/i, `${darkOverride}\n</head>`);
   }
-  return `${overrideStyle}\n${compiledHtml}`;
+  return `${darkOverride}\n${source}`;
+}
+
+/**
+ * Backward-compatible alias for forced dark-mode preview rendering.
+ */
+export function applyForcedDarkModePreview(
+  compiledHtml: string,
+  palette: ResolvedBrandPalette
+): string {
+  return renderEmailPreviewHtml(compiledHtml, palette, 'dark');
 }
 
 /**
@@ -421,11 +509,19 @@ export function auditEmailHtml(
     palette.color_dark_surface,
     DEFAULT_DARK_PALETTE.color_dark_surface
   );
+  const darkElevatedBg = sanitizeColor(
+    palette.color_dark_elevated,
+    DEFAULT_DARK_PALETTE.color_dark_elevated
+  );
   const darkBodyText = sanitizeColor(palette.color_dark_text, DEFAULT_DARK_PALETTE.color_dark_text);
+  const darkAccent = palette.color_dark_accent
+    ? sanitizeColor(palette.color_dark_accent, pickDarkAccentColor(primaryBg, darkElevatedBg))
+    : pickDarkAccentColor(primaryBg, darkElevatedBg);
 
   const ctaContrastValue = contrastRatio(primaryBg, primaryText);
   const bodyContrastValue = contrastRatio(surfaceBg, bodyText);
   const darkBodyContrastValue = contrastRatio(darkSurfaceBg, darkBodyText);
+  const darkAccentContrastValue = contrastRatio(darkElevatedBg, darkAccent);
 
   const hasDarkMeta =
     /<meta[^>]*name=["']color-scheme["'][^>]*content=["']light dark["']/i.test(html) &&
@@ -499,9 +595,9 @@ export function auditEmailHtml(
     },
     {
       id: 'dark-contrast',
-      label: 'Dark Mode Body Contrast',
-      passed: darkBodyContrastValue >= 4.5,
-      detail: `${darkBodyContrastValue}:1 (${darkBodyText} on ${darkSurfaceBg})`,
+      label: 'Dark Mode Text & Accent Contrast',
+      passed: darkBodyContrastValue >= 4.5 && darkAccentContrastValue >= 4.5,
+      detail: `Body ${darkBodyContrastValue}:1 · Accent ${darkAccentContrastValue}:1 (${darkAccent})`,
     },
     {
       id: 'dark-mode-meta',
@@ -578,6 +674,7 @@ export function auditEmailHtml(
     ctaContrast: ctaContrastValue,
     bodyContrast: bodyContrastValue,
     darkBodyContrast: darkBodyContrastValue,
+    darkAccentContrast: darkAccentContrastValue,
     checks,
   };
 }
@@ -610,6 +707,31 @@ export function compileEmail({
     ? sanitizeColor(palette.color_primary_text, pickReadableTextColor(resolvedPrimary))
     : pickReadableTextColor(resolvedPrimary);
 
+  const resolvedDarkBg = sanitizeColor(palette.color_dark_bg, DEFAULT_DARK_PALETTE.color_dark_bg);
+  const resolvedDarkSurface = sanitizeColor(
+    palette.color_dark_surface,
+    DEFAULT_DARK_PALETTE.color_dark_surface
+  );
+  const resolvedDarkElevated = sanitizeColor(
+    palette.color_dark_elevated,
+    DEFAULT_DARK_PALETTE.color_dark_elevated
+  );
+  const candidateDarkAccent = palette.color_dark_accent
+    ? sanitizeColor(
+        palette.color_dark_accent,
+        pickDarkAccentColor(resolvedPrimary, resolvedDarkElevated)
+      )
+    : undefined;
+  const resolvedDarkAccent =
+    candidateDarkAccent && contrastRatio(candidateDarkAccent, resolvedDarkElevated) >= 4.5
+      ? candidateDarkAccent
+      : pickDarkAccentColor(resolvedPrimary, resolvedDarkElevated);
+  const resolvedDarkCta = pickDarkCtaColors(
+    resolvedPrimary,
+    resolvedPrimaryText,
+    resolvedDarkSurface
+  );
+
   const resolvedPalette: ResolvedBrandPalette = {
     color_primary: resolvedPrimary,
     color_primary_text: resolvedPrimaryText,
@@ -620,15 +742,9 @@ export function compileEmail({
     color_muted: sanitizeColor(palette.color_muted, '#475569'),
     border_radius: sanitizeLength(palette.border_radius, '12px'),
     button_radius: sanitizeLength(palette.button_radius, '8px'),
-    color_dark_bg: sanitizeColor(palette.color_dark_bg, DEFAULT_DARK_PALETTE.color_dark_bg),
-    color_dark_surface: sanitizeColor(
-      palette.color_dark_surface,
-      DEFAULT_DARK_PALETTE.color_dark_surface
-    ),
-    color_dark_elevated: sanitizeColor(
-      palette.color_dark_elevated,
-      DEFAULT_DARK_PALETTE.color_dark_elevated
-    ),
+    color_dark_bg: resolvedDarkBg,
+    color_dark_surface: resolvedDarkSurface,
+    color_dark_elevated: resolvedDarkElevated,
     color_dark_text: sanitizeColor(palette.color_dark_text, DEFAULT_DARK_PALETTE.color_dark_text),
     color_dark_muted: sanitizeColor(
       palette.color_dark_muted,
@@ -638,6 +754,9 @@ export function compileEmail({
       palette.color_dark_border,
       DEFAULT_DARK_PALETTE.color_dark_border
     ),
+    color_dark_accent: resolvedDarkAccent,
+    color_dark_cta_bg: sanitizeColor(palette.color_dark_cta_bg, resolvedDarkCta.bg),
+    color_dark_cta_text: sanitizeColor(palette.color_dark_cta_text, resolvedDarkCta.text),
   };
 
   const resolvedBrand: BrandIdentity = {
@@ -713,9 +832,7 @@ export function compileEmail({
     }
   );
 
-  const html = options.forceDarkModePreview
-    ? applyForcedDarkModePreview(compiledBaseHtml, resolvedPalette)
-    : compiledBaseHtml;
+  const html = compiledBaseHtml;
 
   const resolvedSubject = String(combinedRaw.subject || resolvedBrand.brand_name);
   const audit = auditEmailHtml(compiledBaseHtml, resolvedPalette);

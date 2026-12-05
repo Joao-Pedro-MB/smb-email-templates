@@ -5,6 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SMB Email Marketing Studio — Responsive HTML Templates & Brand Kit</title>
   <meta name="description" content="Browse 8 responsive, dark-mode-ready HTML email marketing templates for small and medium businesses and customize branding, fonts, W3C design tokens, and copy live." />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    (() => {
+      try {
+        const hash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+        const hashUi = hash.get('ui');
+        const stored = window.localStorage.getItem('smb-email-studio-ui-theme');
+        const prefersDark =
+          typeof window.matchMedia === 'function' &&
+          window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const resolved =
+          hashUi === 'dark' || hashUi === 'light'
+            ? hashUi
+            : stored === 'dark' || stored === 'light'
+              ? stored
+              : prefersDark
+                ? 'dark'
+                : 'light';
+        document.documentElement.dataset.studioTheme = resolved;
+        document.documentElement.style.colorScheme = resolved;
+      } catch {
+        document.documentElement.dataset.studioTheme = 'light';
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="./src/styles/studio.css" />
 </head>
 <body>
@@ -19,6 +44,7 @@
 
     <div class="header-actions">
       <span id="health-pill" class="health-pill" data-status="ok">12/12 Ready · 0 KB</span>
+      <button type="button" id="btn-studio-theme" class="btn" aria-label="Toggle Studio UI light or dark theme">&#9790; Dark UI</button>
       <button type="button" id="btn-export-tokens" class="btn">Export Tokens</button>
       <label class="btn" for="input-import-tokens">
         Import Tokens
@@ -99,10 +125,15 @@
 
           <div class="section-block">
             <div class="row-between">
-              <h2 class="section-title">Brand Color Palette</h2>
+              <h2 class="section-title">Light Mode Color Palette</h2>
               <div id="contrast-badges" class="contrast-badges"></div>
             </div>
             <div id="color-controls" class="color-grid"></div>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-title">Dark Mode Email Palette</h2>
+            <div id="dark-color-controls" class="color-grid"></div>
           </div>
 
           <div class="section-block">
@@ -169,7 +200,10 @@
         <div class="toolbar-group">
           <button type="button" id="btn-view-desktop" class="btn btn-sm" aria-pressed="true">Desktop 640px</button>
           <button type="button" id="btn-view-mobile" class="btn btn-sm" aria-pressed="false">Mobile 375px</button>
-          <button type="button" id="btn-email-dark" class="btn btn-sm" aria-pressed="false">Email Dark Mode</button>
+          <div class="theme-switch-group" role="group" aria-label="Email client theme preview">
+            <button type="button" id="btn-email-light" class="btn btn-sm" aria-pressed="true">&#9728; Email Light</button>
+            <button type="button" id="btn-email-dark" class="btn btn-sm" aria-pressed="false">&#9790; Email Dark</button>
+          </div>
           <button type="button" id="btn-block-images" class="btn btn-sm" aria-pressed="false">Block Images</button>
         </div>
 

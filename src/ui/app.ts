@@ -14,6 +14,7 @@ import {
   compileEmail,
   computeBrandMonogram,
   extractTokens,
+  renderEmailPreviewHtml,
   simulateBlockedImages,
   upgradeLegacyPlaceholders,
 } from '../engine/templateEngine.ts';
@@ -32,6 +33,7 @@ type StudioTab = 'gallery' | 'brand' | 'message' | 'code';
 type CodeViewMode = 'source' | 'compiled' | 'plaintext' | 'headers' | 'resend' | 'ses';
 
 const STORAGE_KEY = 'smb-email-studio-brand-kit-v2';
+const UI_THEME_STORAGE_KEY = 'smb-email-studio-ui-theme';
 
 const RESERVED_SYSTEM_TOKENS = new Set([
   'lang',
@@ -62,9 +64,13 @@ const RESERVED_SYSTEM_TOKENS = new Set([
   'color_dark_text',
   'color_dark_muted',
   'color_dark_border',
+  'color_dark_accent',
+  'color_dark_cta_bg',
+  'color_dark_cta_text',
 ]);
 
 interface StudioState {
+  studioTheme: 'light' | 'dark';
   activeTab: StudioTab;
   activeCategory: TemplateCategory;
   activeSlug: string;
@@ -185,7 +191,11 @@ function bootstrapStudio(): void {
   const initialLang: EmailLanguage =
     hashLang === 'pt-BR' || hashLang === 'es' || hashLang === 'en' ? hashLang : 'en';
 
+  const initialStudioTheme: 'light' | 'dark' =
+    document.documentElement.dataset.studioTheme === 'dark' ? 'dark' : 'light';
+
   const state: StudioState = {
+    studioTheme: initialStudioTheme,
     activeTab: 'gallery',
     activeCategory: 'All',
     activeSlug: initialMeta.slug,
@@ -217,11 +227,13 @@ function bootstrapStudio(): void {
 
   const toastEl = requireEl<HTMLDivElement>('studio-toast');
   const healthPill = requireEl<HTMLSpanElement>('health-pill');
+  const btnStudioTheme = requireEl<HTMLButtonElement>('btn-studio-theme');
   const categoryFiltersEl = requireEl<HTMLDivElement>('category-filters');
   const templateGalleryEl = requireEl<HTMLDivElement>('template-gallery');
   const toggleLockBrand = requireEl<HTMLInputElement>('toggle-lock-brand');
   const brandPresetsGrid = requireEl<HTMLDivElement>('brand-presets-grid');
   const colorControlsEl = requireEl<HTMLDivElement>('color-controls');
+  const darkColorControlsEl = requireEl<HTMLDivElement>('dark-color-controls');
   const contrastBadgesEl = requireEl<HTMLDivElement>('contrast-badges');
   const cornerSegmentedEl = requireEl<HTMLDivElement>('corner-style-segmented');
   const fontPresetsGrid = requireEl<HTMLDivElement>('font-presets-grid');
@@ -263,16 +275,37 @@ function bootstrapStudio(): void {
   let codeEditor: HtmlCodeEditorHandle | null = null;
   let editorInitPromise: Promise<void> | null = null;
 
+  function applyStudioTheme(theme: 'light' | 'dark', persist = true): void {
+    state.studioTheme = theme;
+    document.documentElement.dataset.studioTheme = theme;
+    document.documentElement.style.colorScheme = theme;
+    btnStudioTheme.textContent = theme === 'dark' ? '☀ Light UI' : '☾ Dark UI';
+    btnStudioTheme.setAttribute('aria-pressed', String(theme === 'dark'));
+    codeEditor?.setDarkTheme(theme === 'dark');
+    if (persist) {
+      try {
+        window.localStorage.setItem(UI_THEME_STORAGE_KEY, theme);
+      } catch {
+        // Ignore storage errors
+      }
+    }
+  }
+
   function ensureCodeEditorLoaded(): void {
     if (codeEditor || editorInitPromise) return;
     editorInitPromise = import('./codeEditor.ts').then(({ createHtmlCodeEditor }) => {
-      codeEditor = createHtmlCodeEditor(codeMirrorHost, state.customSourceHtml, (nextDoc) => {
-        if (state.codeView === 'source') {
-          state.customSourceHtml = nextDoc;
-          syncDiscoveredCustomTokens();
-          renderPreviewAndAudit();
-        }
-      });
+      codeEditor = createHtmlCodeEditor(
+        codeMirrorHost,
+        state.customSourceHtml,
+        (nextDoc) => {
+          if (state.codeView === 'source') {
+            state.customSourceHtml = nextDoc;
+            syncDiscoveredCustomTokens();
+            renderPreviewAndAudit();
+          }
+        },
+        state.studioTheme === 'dark'
+      );
     });
   }
 
@@ -350,7 +383,6 @@ function bootstrapStudio(): void {
         espFormat: state.espFormat,
         includeWebFonts: state.includeWebFonts,
         includeGmailAnnotations: state.includeGmailAnnotations,
-        forceDarkModePreview: state.emailDarkMode,
         lang: state.lang,
         templateMeta: meta,
       },
@@ -358,7 +390,12 @@ function bootstrapStudio(): void {
 
     latestCompiled = compiled;
 
-    const previewHtml = state.blockImages ? simulateBlockedImages(compiled.html) : compiled.html;
+    const themedPreview = renderEmailPreviewHtml(
+      compiled.html,
+      compiled.resolvedPalette,
+      state.emailDarkMode ? 'dark' : 'light'
+    );
+    const previewHtml = state.blockImages ? simulateBlockedImages(themedPreview) : themedPreview;
 
     emailIframe.srcdoc = previewHtml;
     previewPane.dataset.previewTheme = state.emailDarkMode ? 'dark' : 'light';
@@ -397,8 +434,10 @@ function bootstrapStudio(): void {
     bodyBadge.textContent = `Body ${audit.bodyContrast}:1`;
     const darkBadge = document.createElement('span');
     darkBadge.className = 'contrast-badge';
-    darkBadge.dataset.pass = String(audit.darkBodyContrast >= 4.5);
-    darkBadge.textContent = `Dark ${audit.darkBodyContrast}:1`;
+    darkBadge.dataset.pass = String(
+      audit.darkBodyContrast >= 4.5 && audit.darkAccentContrast >= 4.5
+    );
+    darkBadge.textContent = `Dark ${audit.darkBodyContrast}:1 / ${audit.darkAccentContrast}:1`;
     contrastBadgesEl.append(ctaBadge, bodyBadge, darkBadge);
 
     auditSummaryLabel.textContent = `${audit.score}/${audit.maxScore} passing (${audit.kbSize} KB)`;
@@ -565,17 +604,12 @@ function bootstrapStudio(): void {
     }
   }
 
-  function renderColorControls(): void {
-    const colorDefs: { key: keyof BrandPalette; label: string }[] = [
-      { key: 'color_primary', label: 'Primary / CTA' },
-      { key: 'color_secondary', label: 'Accent Tint' },
-      { key: 'color_background', label: 'Canvas Background' },
-      { key: 'color_surface', label: 'Card Surface' },
-      { key: 'color_text', label: 'Heading & Body Text' },
-      { key: 'color_muted', label: 'Muted Secondary Text' },
-    ];
-
-    colorControlsEl.innerHTML = '';
+  function renderColorPickerGroup(
+    container: HTMLElement,
+    colorDefs: { key: keyof BrandPalette; label: string }[],
+    isDarkGroup: boolean
+  ): void {
+    container.innerHTML = '';
     for (const def of colorDefs) {
       const wrap = document.createElement('div');
       wrap.className = 'field';
@@ -584,7 +618,7 @@ function bootstrapStudio(): void {
       const row = document.createElement('div');
       row.className = 'color-input-row';
 
-      const currentHex = String(state.palette[def.key] ?? '#1D4ED8');
+      const currentHex = String(state.palette[def.key] ?? (isDarkGroup ? '#141B26' : '#1D4ED8'));
       const picker = document.createElement('input');
       picker.type = 'color';
       picker.value = currentHex;
@@ -598,9 +632,18 @@ function bootstrapStudio(): void {
       const applyHex = (val: string) => {
         if (/^#[0-9a-fA-F]{6}$/.test(val)) {
           state.palette[def.key] = val.toUpperCase();
+          if (def.key === 'color_primary') {
+            delete state.palette.color_dark_accent;
+            delete state.palette.color_dark_cta_bg;
+            delete state.palette.color_dark_cta_text;
+          }
           state.activePresetId = 'custom';
           state.lockBrandAcrossTemplates = true;
           toggleLockBrand.checked = true;
+          if (isDarkGroup && !state.emailDarkMode) {
+            state.emailDarkMode = true;
+            syncPreviewButtons();
+          }
           picker.value = val;
           hexInput.value = val.toUpperCase();
           saveBrandKit(state);
@@ -614,8 +657,34 @@ function bootstrapStudio(): void {
 
       row.append(picker, hexInput);
       wrap.append(label, row);
-      colorControlsEl.appendChild(wrap);
+      container.appendChild(wrap);
     }
+  }
+
+  function renderColorControls(): void {
+    renderColorPickerGroup(
+      colorControlsEl,
+      [
+        { key: 'color_primary', label: 'Primary / CTA' },
+        { key: 'color_secondary', label: 'Accent Tint' },
+        { key: 'color_background', label: 'Canvas Background' },
+        { key: 'color_surface', label: 'Card Surface' },
+        { key: 'color_text', label: 'Heading & Body Text' },
+        { key: 'color_muted', label: 'Muted Secondary Text' },
+      ],
+      false
+    );
+
+    renderColorPickerGroup(
+      darkColorControlsEl,
+      [
+        { key: 'color_dark_bg', label: 'Dark Canvas' },
+        { key: 'color_dark_surface', label: 'Dark Card Surface' },
+        { key: 'color_dark_elevated', label: 'Dark Callout Box' },
+        { key: 'color_dark_text', label: 'Dark Body Text' },
+      ],
+      true
+    );
   }
 
   function renderCornerStyles(): void {
@@ -820,15 +889,35 @@ function bootstrapStudio(): void {
     showToast(ok ? 'Copied current code view to clipboard.' : 'Clipboard copy failed.');
   });
 
+  // Wire Studio UI Light/Dark toggle
+  btnStudioTheme.addEventListener('click', () => {
+    applyStudioTheme(state.studioTheme === 'dark' ? 'light' : 'dark', true);
+  });
+
+  if (typeof window.matchMedia === 'function') {
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    mediaQuery.addEventListener('change', (event) => {
+      try {
+        if (!window.localStorage.getItem(UI_THEME_STORAGE_KEY)) {
+          applyStudioTheme(event.matches ? 'dark' : 'light', false);
+        }
+      } catch {
+        applyStudioTheme(event.matches ? 'dark' : 'light', false);
+      }
+    });
+  }
+
   // Wire Preview Toolbar controls
   const btnDesktop = requireEl<HTMLButtonElement>('btn-view-desktop');
   const btnMobile = requireEl<HTMLButtonElement>('btn-view-mobile');
+  const btnEmailLight = requireEl<HTMLButtonElement>('btn-email-light');
   const btnEmailDark = requireEl<HTMLButtonElement>('btn-email-dark');
   const btnBlockImages = requireEl<HTMLButtonElement>('btn-block-images');
 
   const syncPreviewButtons = () => {
     btnDesktop.setAttribute('aria-pressed', String(state.viewport === 'desktop'));
     btnMobile.setAttribute('aria-pressed', String(state.viewport === 'mobile'));
+    btnEmailLight.setAttribute('aria-pressed', String(!state.emailDarkMode));
     btnEmailDark.setAttribute('aria-pressed', String(state.emailDarkMode));
     btnBlockImages.setAttribute('aria-pressed', String(state.blockImages));
   };
@@ -843,8 +932,13 @@ function bootstrapStudio(): void {
     syncPreviewButtons();
     renderPreviewAndAudit();
   });
+  btnEmailLight.addEventListener('click', () => {
+    state.emailDarkMode = false;
+    syncPreviewButtons();
+    renderPreviewAndAudit();
+  });
   btnEmailDark.addEventListener('click', () => {
-    state.emailDarkMode = !state.emailDarkMode;
+    state.emailDarkMode = true;
     syncPreviewButtons();
     renderPreviewAndAudit();
   });
@@ -952,6 +1046,7 @@ function bootstrapStudio(): void {
     if (state.activePresetId !== 'custom') params.set('preset', state.activePresetId);
     params.set('font', state.activeFontId);
     if (state.lang !== 'en') params.set('lang', state.lang);
+    params.set('ui', state.studioTheme);
     if (state.emailDarkMode) params.set('dark', '1');
     if (state.viewport === 'mobile') params.set('viewport', 'mobile');
     window.location.hash = params.toString();
@@ -960,6 +1055,7 @@ function bootstrapStudio(): void {
   });
 
   // Initial render pass
+  applyStudioTheme(state.studioTheme, false);
   syncBrandInputs();
   syncPreviewButtons();
   renderCategoryFilters();

@@ -46,18 +46,23 @@
       .sm-h1 { font-size: 28px !important; line-height: 34px !important; }
     }
     @media (prefers-color-scheme: dark) {
-      body, .dm-bg { background-color: #0B0F17 !important; }
-      .dm-surface { background-color: #141B26 !important; border-color: #2D3B4E !important; }
-      .dm-elevated { background-color: #1E293B !important; border-color: #2D3B4E !important; }
-      .dm-text { color: #F8FAFC !important; }
-      .dm-muted { color: #CBD5E1 !important; }
-      .dm-divider { border-color: #2D3B4E !important; }
+      body, .dm-bg { background-color: #0F0F12 !important; }
+      .dm-surface { background-color: #18181C !important; border-color: #3F3F46 !important; }
+      .dm-elevated { background-color: #24242B !important; border-color: #3F3F46 !important; }
+      .dm-text { color: #FAFAFA !important; }
+      .dm-muted { color: #D4D4D8 !important; }
+      .dm-divider { border-color: #3F3F46 !important; }
+      .dm-accent { color: #FCA5A5 !important; }
+      .dm-border-accent { border-color: #FCA5A5 !important; }
+      .dm-cta { background-color: #B91C1C !important; color: #FFFFFF !important; }
     }
-    [data-ogsc] .dm-bg { background-color: #0B0F17 !important; }
-    [data-ogsc] .dm-surface { background-color: #141B26 !important; border-color: #2D3B4E !important; }
-    [data-ogsc] .dm-elevated { background-color: #1E293B !important; border-color: #2D3B4E !important; }
-    [data-ogsc] .dm-text { color: #F8FAFC !important; }
-    [data-ogsc] .dm-muted { color: #CBD5E1 !important; }
+    [data-ogsc] .dm-bg { background-color: #0F0F12 !important; }
+    [data-ogsc] .dm-surface { background-color: #18181C !important; border-color: #3F3F46 !important; }
+    [data-ogsc] .dm-elevated { background-color: #24242B !important; border-color: #3F3F46 !important; }
+    [data-ogsc] .dm-text { color: #FAFAFA !important; }
+    [data-ogsc] .dm-muted { color: #D4D4D8 !important; }
+    [data-ogsc] .dm-accent { color: #FCA5A5 !important; }
+    [data-ogsc] .dm-cta { background-color: #B91C1C !important; color: #FFFFFF !important; }
   </style>
 </head>
 <body class="dm-bg" style="margin:0; padding:0; background-color:#F3F4F6; font-family:'Plus Jakarta Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color:#111827;">
@@ -115,7 +120,7 @@
                     </v:roundrect>
                     <![endif]-->
                     <!--[if !mso]><!-->
-                    <a href="https://example.com/lumen-home/sale" style="display:inline-block; min-height:44px; line-height:44px; padding:0 32px; background-color:#B91C1C; color:#FFFFFF; font-family:'Plus Jakarta Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size:15px; font-weight:700; text-decoration:none; border-radius:6px;">
+                    <a href="https://example.com/lumen-home/sale" class="dm-cta" style="display:inline-block; min-height:44px; line-height:44px; padding:0 32px; background-color:#B91C1C; color:#FFFFFF; font-family:'Plus Jakarta Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size:15px; font-weight:700; text-decoration:none; border-radius:6px;">
                       Shop the Seasonal Sale
                     </a>
                     <!--<![endif]-->
@@ -138,7 +143,7 @@
                     <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" class="dm-surface" style="border:1px solid #E5E7EB; border-radius:6px; overflow:hidden;">
                       <tr>
                         <td class="dm-elevated dm-divider" bgcolor="#F3F4F6" style="padding:16px 18px; background-color:#F3F4F6; border-bottom:1px solid #E5E7EB;">
-                          <span style="font-family:'Plus Jakarta Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size:10px; font-weight:700; letter-spacing:1.1px; text-transform:uppercase; color:#B91C1C;">
+                          <span class="dm-accent" style="font-family:'Plus Jakarta Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size:10px; font-weight:700; letter-spacing:1.1px; text-transform:uppercase; color:#B91C1C;">
                             BESTSELLER
                           </span>
                           <p class="dm-text" style="margin:6px 0 0 0; font-family:'Plus Jakarta Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size:17px; font-weight:700; color:#111827; line-height:22px;">
@@ -154,7 +159,7 @@
                           <p class="dm-text" style="margin:0 0 12px 0; font-family:'Plus Jakarta Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size:15px; font-weight:700; color:#111827;">
                             $78 (was $104)
                           </p>
-                          <a href="https://example.com/lumen-home/amber-lamp" class="dm-text" style="font-family:'Plus Jakarta Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size:13px; font-weight:700; color:#B91C1C; text-decoration:underline;">
+                          <a href="https://example.com/lumen-home/amber-lamp" class="dm-accent" style="font-family:'Plus Jakarta Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size:13px; font-weight:700; color:#B91C1C; text-decoration:underline;">
                             View item &rarr;
                           </a>
                         </td>
@@ -166,7 +171,7 @@
                     <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" class="dm-surface" style="border:1px solid #E5E7EB; border-radius:6px; overflow:hidden;">
                       <tr>
                         <td class="dm-elevated dm-divider" bgcolor="#F3F4F6" style="padding:16px 18px; background-color:#F3F4F6; border-bottom:1px solid #E5E7EB;">
-                          <span style="font-family:'Plus Jakarta Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size:10px; font-weight:700; letter-spacing:1.1px; text-transform:uppercase; color:#B91C1C;">
+                          <span class="dm-accent" style="font-family:'Plus Jakarta Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size:10px; font-weight:700; letter-spacing:1.1px; text-transform:uppercase; color:#B91C1C;">
                             BUNDLE DEAL
                           </span>
                           <p class="dm-text" style="margin:6px 0 0 0; font-family:'Plus Jakarta Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size:17px; font-weight:700; color:#111827; line-height:22px;">
@@ -182,7 +187,7 @@
                           <p class="dm-text" style="margin:0 0 12px 0; font-family:'Plus Jakarta Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size:15px; font-weight:700; color:#111827;">
                             $54 (was $72)
                           </p>
-                          <a href="https://example.com/lumen-home/serving-trio" class="dm-text" style="font-family:'Plus Jakarta Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size:13px; font-weight:700; color:#B91C1C; text-decoration:underline;">
+                          <a href="https://example.com/lumen-home/serving-trio" class="dm-accent" style="font-family:'Plus Jakarta Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size:13px; font-weight:700; color:#B91C1C; text-decoration:underline;">
                             View bundle &rarr;
                           </a>
                         </td>
@@ -197,13 +202,13 @@
           <!-- Coupon Strip -->
           <tr>
             <td class="sm-px-20" style="padding:0 36px 32px 36px;">
-              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" class="dm-elevated" style="border:2px dashed #B91C1C; border-radius:6px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" class="dm-elevated dm-border-accent" style="border:2px dashed #B91C1C; border-radius:6px;">
                 <tr>
                   <td align="center" style="padding:18px 20px;">
                     <p class="dm-muted" style="margin:0 0 4px 0; font-family:'Plus Jakarta Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size:12px; color:#4B5563;">
                       ENTER PROMO CODE AT CHECKOUT
                     </p>
-                    <p class="dm-text" style="margin:0 0 6px 0; font-family:'Plus Jakarta Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size:24px; font-weight:700; letter-spacing:2.5px; color:#B91C1C;">
+                    <p class="dm-accent" style="margin:0 0 6px 0; font-family:'Plus Jakarta Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size:24px; font-weight:700; letter-spacing:2.5px; color:#B91C1C;">
                       REFRESH25
                     </p>
                     <p class="dm-muted" style="margin:0; font-family:'Plus Jakarta Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size:12px; line-height:18px; color:#4B5563;">
@@ -222,7 +227,7 @@
                 Lumen Home &amp; Living
               </p>
               <p class="dm-muted" style="margin:0 0 10px 0; font-family:'Plus Jakarta Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size:12px; line-height:18px; color:#4B5563;">
-                890 Mercer Ave, Austin, TX 78704 &middot; <a href="mailto:care@lumenhome.example" class="dm-text" style="color:#B91C1C; text-decoration:underline;">care@lumenhome.example</a>
+                890 Mercer Ave, Austin, TX 78704 &middot; <a href="mailto:care@lumenhome.example" class="dm-accent" style="color:#B91C1C; text-decoration:underline;">care@lumenhome.example</a>
               </p>
               <p class="dm-muted" style="margin:0; font-family:'Plus Jakarta Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size:12px; color:#4B5563;">
                 <a href="https://example.com/preferences" class="dm-muted" style="color:#4B5563; text-decoration:underline;">Email Preferences</a>

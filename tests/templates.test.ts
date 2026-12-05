@@ -52,6 +52,8 @@ describe('SMB Email Templates Matrix (8 templates x 6 brand presets x 6 font pai
           expect(compiled.audit.ctaContrast).toBeGreaterThanOrEqual(4.5);
           expect(compiled.audit.bodyContrast).toBeGreaterThanOrEqual(4.5);
           expect(compiled.audit.darkBodyContrast).toBeGreaterThanOrEqual(4.5);
+          expect(compiled.audit.darkAccentContrast).toBeGreaterThanOrEqual(4.5);
+          expect(compiled.html).not.toContain('data-studio-preview');
 
           const failedChecks = compiled.audit.checks.filter((c) => !c.passed);
           expect(
